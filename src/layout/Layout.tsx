@@ -73,12 +73,14 @@ function UserMenuTarget({ children }: React.PropsWithChildren) {
 function UserProfile({userData} : any) {
   return (
       <>
+       
             <UserMenuTarget>
               <p className='ml-8 box-content flex cursor-pointer select-none items-center rounded-md p-2 transition-colors hover:bg-blue-high/10'>
                 {userData.fname} {userData.lname}
                 <img className='ml-1' src={profileDownArrow} />
               </p>
             </UserMenuTarget>
+           
 
             <UserMenuTarget>
               <img
@@ -86,13 +88,14 @@ function UserProfile({userData} : any) {
                 src={userData.profilePic}
               />
             </UserMenuTarget>
+            
       </>
   );
 }
 
 export function Layout() {
   let [open, setOpen] = React.useState(false);
-
+  const [provider, setProvider] = React.useState(null);
   const [loaded, setLoaded] = useState(false);    
 
   const [userData, setUserData] = useState("");
@@ -100,6 +103,8 @@ export function Layout() {
   const [friendRequests, setFriendRequests] = useState([]);
 
   const [admin, setAdmin] = useState(false);
+
+
 
   useEffect(() => {
       fetch("http://127.0.0.1:5000/getUserData", {
@@ -199,7 +204,7 @@ export function Layout() {
       {loaded && (
         <>
         <LayoutSidebar open={open} setOpen={setOpen} userData={userData} />
-        <ContentPane setOpen={setOpen} userData={userData} events={events} friendRequests={friendRequests} />
+        <ContentPane setOpen={setOpen} userData={userData} events={events} friendRequests={friendRequests}   />
         </>
       )}
 
@@ -207,7 +212,7 @@ export function Layout() {
   );
 }
 
-function ContentPane({ setOpen, userData, events, friendRequests }: any) {
+function ContentPane({ setOpen, userData, events, friendRequests, connectWallet  }: any) {
   const [title, setTitle] = React.useState<React.ReactNode>(null);
   const [actions, setActions] = React.useState<React.ReactNode>(null);
   const [notifications, setNotifications] = useState([]);
@@ -249,6 +254,8 @@ function ContentPane({ setOpen, userData, events, friendRequests }: any) {
         </div>
 
         <div className='flex flex-1 items-center justify-end'>
+          {/* <button onClick={connectWallet} className="mr-2 box-content rounded-md p-2 transition-colors bg-blue-high/10 hover:bg-blue-high">Connect Wallet</button> */}
+          <w3m-button />
           <NotificationsTarget notifications={notifications} setNotifications={setNotifications} />
           <div className='hidden items-center desktop:flex'>
             <UserProfile userData={userData} />

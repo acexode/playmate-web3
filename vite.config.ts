@@ -8,6 +8,10 @@ export default defineConfig({
   server: {
     port: 4200
   },
+  define: {
+    global: {},
+    'process.env': {}
+  },
   build: {
     rollupOptions: {
       output: {
